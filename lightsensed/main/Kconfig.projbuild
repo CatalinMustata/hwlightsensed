@@ -1,0 +1,23 @@
+menu "Light sensor"
+    config LS_I2C_SDA_GPIO
+        int "I2C SDA GPIO"
+        default 3
+        help
+            ESP32-C3 Super Mini. Default I2C pins (8/9) are strapping pins, so use 3/4.
+    config LS_I2C_SCL_GPIO
+        int "I2C SCL GPIO"
+        default 4
+    config LS_LED_GPIO
+        int "TCS34725 LED pin GPIO (-1 = not connected)"
+        default 1
+        help
+            Driven low at boot to keep the breakout's white LED off.
+    config LS_LED_OFF_LEVEL
+        int "Level that turns the LED off (0 or 1)"
+        default 0
+        range 0 1
+        depends on LS_LED_GPIO >= 0
+    config LS_SAMPLE_PERIOD_MS
+        int "Minimum time between published samples (ms)"
+        default 250
+endmenu

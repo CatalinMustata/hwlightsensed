@@ -1,0 +1,4 @@
+CONFIG_IDF_TARGET="esp32c3"
+# Keep the USB serial stream clean for the host parser; hosts also ignore non-JSON lines.
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
